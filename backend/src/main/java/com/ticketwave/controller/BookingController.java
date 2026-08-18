@@ -1,0 +1,55 @@
+package com.ticketwave.controller;
+
+import com.ticketwave.dto.ApiDtos.*;
+import com.ticketwave.service.BookingService;
+import com.ticketwave.service.UserService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/bookings")
+public class BookingController {
+    private final BookingService bookingService;
+    private final UserService userService;
+
+    public BookingController(BookingService bookingService, UserService userService) {
+        this.bookingService = bookingService;
+        this.userService = userService;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public BookingResponse hold(@Valid @RequestBody BookingCreateRequest request) {
+        return bookingService.hold(request);
+    }
+
+    @GetMapping("/{id}")
+    public BookingResponse get(@PathVariable Long id,
+                               @RequestHeader(value = "Authorization", required = false) String authorization,
+                               @RequestHeader(value = "X-Actor-User-Id", required = false) Long actorUserId) {
+        return bookingService.getForActor(userService.resolveDemoActorId(authorization, actorUserId), id);
+    }
+
+    @GetMapping("/pnr/{pnr}")
+    public BookingResponse getByPnr(@PathVariable String pnr,
+                                    @RequestHeader(value = "Authorization", required = false) String authorization,
+                                    @RequestHeader(value = "X-Actor-User-Id", required = false) Long actorUserId) {
+        return bookingService.getByPnrForActor(userService.resolveDemoActorId(authorization, actorUserId), pnr);
+    }
+
+    @PostMapping("/{id}/payments")
+    public TicketResponse pay(@PathVariable Long id, @Valid @RequestBody PaymentRequest request) {
+        return bookingService.pay(id, request);
+    }
+
+    @PutMapping("/{id}/confirm")
+    public TicketResponse confirm(@PathVariable Long id) {
+        return bookingService.confirm(id);
+    }
+
+    @PostMapping("/{id}/refunds")
+    public RefundResponse refund(@PathVariable Long id, @Valid @RequestBody RefundRequest request) {
+        return bookingService.refund(id, request);
+    }
+}

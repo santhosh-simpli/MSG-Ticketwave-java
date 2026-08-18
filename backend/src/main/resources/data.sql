@@ -1,0 +1,2 @@
+-- TicketWave demo data is seeded by com.ticketwave.config.DataSeeder.
+-- SQL initialization is disabled to keep H2 file-mode startup idempotent across demos.

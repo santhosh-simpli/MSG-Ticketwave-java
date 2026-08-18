@@ -1,0 +1,25 @@
+# Java / Maven
+target/
+*.class
+
+# Python / Streamlit
+.venv/
+__pycache__/
+*.py[cod]
+
+# Logs and local runtime output
+*.log
+*.out.log
+*.err.log
+data/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+
+# Local environment files
+.env
+.env.*
+!.env.example
