@@ -1,0 +1,62 @@
+﻿{
+    "title":  "MSG Ticketwave End-to-End Demo",
+    "audio":  "msg-ticketwave-demo-narration.wav",
+    "output":  "MSG_Ticketwave_End_to_End_Demo_Video.webm",
+    "slides":  [
+                   {
+                       "caption":  "Configure backend, choose demo actor, and access account workflows.",
+                       "title":  "Account and demo actor",
+                       "file":  "01-account-login.png"
+                   },
+                   {
+                       "caption":  "Guests search routes and events by type, location, date, price, and seat class.",
+                       "title":  "Search and discovery",
+                       "file":  "02-search-discovery-results.png"
+                   },
+                   {
+                       "caption":  "Review matching schedules, fares, availability, and load seat inventory.",
+                       "title":  "Schedule results",
+                       "file":  "03-schedule-results-load-seats.png"
+                   },
+                   {
+                       "caption":  "Select available seats and view class-based real time pricing.",
+                       "title":  "Seat selection",
+                       "file":  "04-seat-map-selection.png"
+                   },
+                   {
+                       "caption":  "Assign seeded or new passenger details to selected seats.",
+                       "title":  "Passenger assignment",
+                       "file":  "05-passenger-details-before-hold.png"
+                   },
+                   {
+                       "caption":  "Create an initiated booking, generate PNR, and hold selected seats.",
+                       "title":  "Booking hold",
+                       "file":  "06-booking-hold-created.png"
+                   },
+                   {
+                       "caption":  "Review passengers, seats, fare, and payment reference before confirmation.",
+                       "title":  "Checkout",
+                       "file":  "07-checkout-before-payment.png"
+                   },
+                   {
+                       "caption":  "Confirm demo payment and receive ticket evidence.",
+                       "title":  "Payment and e-ticket",
+                       "file":  "08-payment-eticket-confirmed.png"
+                   },
+                   {
+                       "caption":  "Support/admin lookup by booking ID or PNR and refund entry point.",
+                       "title":  "Manage booking",
+                       "file":  "09-manage-booking.png"
+                   },
+                   {
+                       "caption":  "Create schedules, manage fares, and update inventory status.",
+                       "title":  "Operator portal",
+                       "file":  "10-operator-portal.png"
+                   },
+                   {
+                       "caption":  "Review users and audit logs for governance.",
+                       "title":  "Admin and audit",
+                       "file":  "11-admin-panel-audit.png"
+                   }
+               ]
+}
